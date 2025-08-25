@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>FUTA Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:700,400&display=swap" rel="stylesheet">
+    <!-- Add Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="sidebar">
+       <a href="welcome.html" title="Welcome"> <img src="logo.png" alt="Library Logo" /></a>
+        <div class="nav">
+            <a href="home.html" title="Home">
+                <button>
+                    <i class="fa-solid fa-house"></i>
+                </button>
+            </a>
+            <a href="resource.html" title="resource">
+                <button>
+                    <i class="fa-solid fa-book"></i>
+                </button>
+            </a>
+            <a href="cart.html" title="Cart">
+                <button>
+                   <i class="fa-regular fa-cart-shopping"></i>
+                </button>
+            </a>
+            <a href="user.html" title="Profile">
+                <button>
+                    <i class="fa-solid fa-user"></i>
+                </button>
+            </a>
+        </div>
+                 <!-- <button id="toggle-mode" title="Toggle light/dark mode"> -->
+                <!-- <i class="fa-solid fa-circle-half-stroke"></i> -->
+            <!-- </button> -->
+        </div>
+    </div>
+    <div class="main-content">
+           
+        <div class="header">
+            <img src="logo.png" alt="Library Logo" />
+            <input type="text" placeholder="Search books" />
+            <button >Sign in</button>
+            <button class="about-btn">About</button>
+        </div>
+        <div class="section">
+            <div class="left">
+                <h1>Discover Your<br>Next Great Read</h1>
+                <p>Explore our collection of thousands of books from various genres</p>
+                <button class="browse-btn">Browse books</button>
+               <img src="futalibrary.jpg" alt="Library Building" />
+            </div>
+            <div class="right">
+                <img src="library.jpg" alt="Library Building" />
+                <h2>Know More<br>About futa Library</h2>
+                <p>
+                    It was established in 1982 and moved into a new, ultramodern facility in April 2006; a two-story building covering about 1,614.74m² and seating up to 2,500 reader Albert Ilemobade, FUTA's second...
+                </p>
+                <p>if you want to know more click on the about button...</p>
+            </div>
+        </div>
+        <div class="recommendation">
+            <h2>RECOMMENDATION</h2>
+            <p>
+                Good day, Futarians!<br>
+                Welcome to the future of reading where knowledge meets convenience. At our online library, your next great read is just a click away. No more long lines, heavy bags, or strict opening hours. Now, you can access thousands of books anytime, anywhere from the comfort of your home, your commute, or even your favorite coffee shop.<br>
+                This is more than just digital access; it's a seamless, stress-free experience designed to put learning, leisure, and literature right at your fingertips.<br>
+                So dive in, explore, and let your imagination roam free; your library is now wherever you are.
+            </p>
+        </div>
+    </div>
+    <!-- Sign In Modal -->
+    <div id="signin-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            <img src="logo.png" alt="Library Logo" class="modal-logo" />
+            <div class="modal-tabs">
+                <button id="tab-signin" class="active">Sign in</button>
+                <button id="tab-signup">Sign up</button>
+            </div>
+            <form id="signin-form">
+                <div class="modal-field">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" placeholder="Username" required />
+                </div>
+                <div class="modal-field">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Password" required />
+                </div>
+                <button type="submit" class="modal-submit">Sign in</button>
+            </form>
+            <form id="signup-form" style="display:none;">
+                <div class="modal-field">
+                    <i class="fa-solid fa-envelope"></i>
+                    <input type="email" placeholder="Email" required />
+                </div>
+                <div class="modal-field">
+                    <i class="fa-solid fa-user"></i>
+                    <input type="text" placeholder="Username" required />
+                </div>
+                <div class="modal-field">
+                    <i class="fa-solid fa-id-card"></i>
+                    <input type="text" placeholder="Matric Num." required />
+                </div>
+                <div class="modal-field">
+                    <i class="fa-solid fa-lock"></i>
+                    <input type="password" placeholder="Password" required />
+                </div>
+                <button type="submit" class="modal-submit">Sign up</button>
+            </form>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

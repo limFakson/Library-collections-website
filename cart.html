@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Library Cart | FUTA Library</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Poppins', Arial, sans-serif;
+            background: #7c5582;
+            margin: 0;
+            color: #222;
+        }
+        .sidebar {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 80px;
+            height: 100vh;
+            background: #fff;
+            border-right: #6d3a8c 5px solid;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 20px;
+            z-index: 10;
+        }
+        .sidebar img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+        }
+        .sidebar .nav {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            border-radius: 52px;
+            background: transparent;
+            padding: 10px 0;
+        }
+        .sidebar .nav button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar .nav i {
+            font-size: 28px;
+            color: #6d3a8c;
+            transition: color 0.2s;
+        }
+        .sidebar .nav button.active i,
+        .sidebar .nav button:hover i {
+            color: #7c5582;
+        }
+        .cart-main {
+            margin-left: 110px;
+            padding: 32px 0 0 0;
+            display: flex;
+            gap: 0;
+            min-height: 100vh;
+        }
+        .cart-left {
+            flex: 2;
+            background: #fff;
+            border-radius: 0 0 0 24px;
+            padding: 40px 40px 40px 60px;
+            min-width: 600px;
+        }
+        .cart-right {
+            flex: 1;
+            background: #fff;
+            border-radius: 0 0 24px 0;
+            padding: 40px 32px 40px 32px;
+            min-width: 340px;
+            max-width: 400px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+        .cart-title-row h1 {
+            font-size: 2em;
+            font-weight: 700;
+            margin: 0;
+        }
+        .cart-title-row .cart-count {
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        .cart-table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #888;
+            margin-bottom: 18px;
+            margin-top: 10px;
+        }
+        .cart-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        .cart-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 18px;
+        }
+        .cart-radio {
+            margin-top: 32px;
+        }
+        .cart-book-img {
+            width: 80px;
+            height: 80px;
+            background: repeating-linear-gradient(45deg, #eee, #eee 10px, #ccc 10px, #ccc 20px);
+            border-radius: 8px;
+            margin-right: 8px;
+        }
+        .cart-book-details {
+            flex: 1;
+        }
+        .cart-book-title {
+            font-size: 1.1em;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .cart-book-desc {
+            font-size: 0.98em;
+            color: #444;
+            margin-bottom: 0;
+        }
+        .cart-duration {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-left: 24px;
+        }
+        .cart-duration-btn {
+            background: #ece8ee;
+            border: none;
+            border-radius: 6px;
+            width: 32px;
+            height: 32px;
+            font-size: 1.3em;
+            color: #7c5582;
+            cursor: pointer;
+            font-weight: 700;
+            transition: background 0.2s;
+        }
+        .cart-duration-btn:hover {
+            background: #bba2d3;
+            color: #fff;
+        }
+        .cart-duration-value {
+            font-size: 1.1em;
+            font-weight: 600;
+            min-width: 24px;
+            text-align: center;
+        }
+        /* Right Section */
+        .cart-right h2 {
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 18px;
+        }
+        .cart-right .desc-link {
+            font-size: 1em;
+            font-weight: 600;
+            color: #222;
+            text-decoration: underline;
+            margin-bottom: 18px;
+            display: block;
+        }
+        .cart-right .desc-link:hover {
+            color: #7c5582;
+        }
+        .cart-right .user-info {
+            margin-bottom: 18px;
+        }
+        .cart-right .user-info .user-dot {
+            color: #7c5582;
+            margin-right: 8px;
+        }
+        .cart-right .user-info .user-email,
+        .cart-right .user-info .user-matric {
+            font-size: 1em;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+        }
+        .cart-right .names-box {
+            background: #faf8fc;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            min-height: 90px;
+            margin-bottom: 8px;
+            padding: 18px 12px;
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #222;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-right .names-label {
+            font-size: 1em;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .cart-right .max-label {
+            font-size: 0.9em;
+            color: #888;
+            float: right;
+            margin-bottom: 8px;
+        }
+        .cart-right .book-count-row {
+            font-size: 1em;
+            margin-bottom: 18px;
+        }
+        .cart-right .date-row {
+            display: flex;
+            gap: 18px;
+            margin-bottom: 12px;
+        }
+        .cart-right .date-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .cart-right .date-label {
+            font-size: 0.98em;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+        .cart-right .date-inputs {
+            display: flex;
+            gap: 4px;
+        }
+        .cart-right .date-inputs input {
+            width: 38px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+            text-align: center;
+        }
+        .cart-right .checkout-btn {
+            background: #18141c;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 16px 0;
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-top: 18px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .cart-right .checkout-btn:hover {
+            background: #7c5582;
+        }
+        @media (max-width: 1100px) {
+            .cart-main {
+                flex-direction: column;
+                margin-left: 100px;
+            }
+            .cart-left, .cart-right {
+                min-width: 340px;
+                max-width: 100vw;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="welcome.html" title="Welcome"> <img src="logo.png" alt="Library Logo" /></a>
+        <div class="nav">
+            <a href="home.html" title="Home">
+                <button>
+                    <i class="fa-solid fa-house"></i>
+                </button>
+            </a>
+            <a href="resource.html" title="Resources">
+                <button>
+                    <i class="fa-solid fa-book"></i>
+                </button>
+            </a>
+            <a href="cart.html" title="Cart">
+                <button>
+                   <i class="fa-solid fa-cart-shopping"></i>
+                </button>
+            </a>
+            <a href="user.html" title="Profile">
+                <button>
+                    <i class="fa-solid fa-user"></i>
+                </button>
+            </a>
+        </div>
+    </div>
+    <div class="cart-main">
+        <div class="cart-left">
+            <div class="cart-title-row">
+                <h1>Library Cart</h1>
+                <span class="cart-count">3 Items</span>
+            </div>
+            <div class="cart-table-header">
+                <span>BOOK DETAILS</span>
+                <span>DURATION<br>(week)</span>
+            </div>
+            <div class="cart-list">
+                <!-- Cart Item 1 -->
+                <div class="cart-item">
+                    <input type="radio" class="cart-radio" name="cart-select">
+                    <div class="cart-book-img"></div>
+                    <div class="cart-book-details">
+                        <div class="cart-book-title">An Introduction to Statistical Learning</div>
+                        <div class="cart-book-desc">
+                            This book is one of the most popular starting points for learning data science from a statistical perspective. It introduces key methods used to analyze and model data, such as linear regression, classification, resampling, regularization, decision trees, support vector machines, and clustering. Each chapter combines clear explanations with visual diagrams.
+                        </div>
+                    </div>
+                    <div class="cart-duration">
+                        <button class="cart-duration-btn">+</button>
+                        <span class="cart-duration-value">1</span>
+                        <button class="cart-duration-btn">-</button>
+                    </div>
+                </div>
+                <!-- Cart Item 2 -->
+                <div class="cart-item">
+                    <input type="radio" class="cart-radio" name="cart-select">
+                    <div class="cart-book-img"></div>
+                    <div class="cart-book-details">
+                        <div class="cart-book-title">An Introduction to Statistical Learning</div>
+                        <div class="cart-book-desc">
+                            This book is one of the most popular starting points for learning data science from a statistical perspective. It introduces key methods used to analyze and model data, such as linear regression, classification, resampling, regularization, decision trees, support vector machines, and clustering. Each chapter combines clear explanations with visual diagrams.
+                        </div>
+                    </div>
+                    <div class="cart-duration">
+                        <button class="cart-duration-btn">+</button>
+                        <span class="cart-duration-value">1</span>
+                        <button class="cart-duration-btn">-</button>
+                    </div>
+                </div>
+                <!-- Cart Item 3 -->
+                <div class="cart-item">
+                    <input type="radio" class="cart-radio" name="cart-select">
+                    <div class="cart-book-img"></div>
+                    <div class="cart-book-details">
+                        <div class="cart-book-title">An Introduction to Statistical Learning</div>
+                        <div class="cart-book-desc">
+                            This book is one of the most popular starting points for learning data science from a statistical perspective. It introduces key methods used to analyze and model data, such as linear regression, classification, resampling, regularization, decision trees, support vector machines, and clustering. Each chapter combines clear explanations with visual diagrams.
+                        </div>
+                    </div>
+                    <div class="cart-duration">
+                        <button class="cart-duration-btn">+</button>
+                        <span class="cart-duration-value">1</span>
+                        <button class="cart-duration-btn">-</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cart-right">
+            <a href="#" class="desc-link">Description</a>
+            <h2>You're Almost there</h2>
+            <div class="user-info">
+                <div class="user-email"><span class="user-dot"><i class="fa-solid fa-circle"></i></span>jenniferprecious@sample.com</div>
+                <div class="user-matric"><span class="user-dot"><i class="fa-solid fa-circle"></i></span>IFS/33/5673</div>
+            </div>
+            <div class="names-label">NAMES</div>
+            <div class="names-box">EMPTY</div>
+            <div class="max-label">Max(5)</div>
+            <div class="book-count-row">No of books = (0)</div>
+            <div class="date-row">
+                <div class="date-group">
+                    <div class="date-label">Today <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></div>
+                    <div class="date-inputs">
+                        <input type="text" value="05" maxlength="2">
+                        <input type="text" value="11" maxlength="2">
+                        <input type="text" value="2025" maxlength="4">
+                    </div>
+                </div>
+                <div class="date-group">
+                    <div class="date-label">Expiration Date <i class="fa-solid fa-chevron-down" style="font-size:12px;"></i></div>
+                    <div class="date-inputs">
+                        <input type="text" maxlength="2" placeholder="DD">
+                        <input type="text" maxlength="2" placeholder="MM">
+                        <input type="text" maxlength="4" placeholder="YEAR">
+                    </div>
+                </div>
+            </div>
+            <button class="checkout-btn">Check out</button>
+        </div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/js/all.min.js"></script>
+</body>
+</html>
